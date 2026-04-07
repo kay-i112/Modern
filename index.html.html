@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saveur Monde — Five Star World Cuisine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --wine:        #5c1a2e;
+      --wine-deep:   #3d0f1e;
+      --wine-mid:    #7a2540;
+      --wine-light:  #a3405a;
+      --wine-pale:   #f5e8ec;
+      --gold:        #c9a84c;
+      --gold-light:  #e2c97e;
+      --gold-pale:   #f7f0dc;
+      --gold-dim:    #9e7d2e;
+      --cream:       #fdf6f0;
+      --cream2:      #f9f0f3;
+      --text:        #2a0e18;
+      --muted:       #7a4a58;
+      --white:       #ffffff;
+      --border:      rgba(92,26,46,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 4rem;
+      background: rgba(61,15,30,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-weight: 400; letter-spacing: 5px;
+      color: var(--gold); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+      color: rgba(253,246,240,0.55); text-decoration: none; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-reserve {
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      padding: 0.55rem 1.4rem;
+      border: 1px solid var(--gold);
+      color: var(--gold); background: transparent;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    .nav-reserve:hover { background: var(--gold); color: var(--wine-deep); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      background: var(--wine-deep);
+    }
+    .hero-left {
+      padding: 8rem 4rem 6rem 5rem;
+      display: flex; flex-direction: column; justify-content: center;
+      background: var(--wine-deep);
+    }
+    .hero-stars { font-size: 14px; letter-spacing: 8px; color: var(--gold); margin-bottom: 1.8rem; }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 6vw, 88px);
+      font-weight: 300; letter-spacing: 6px;
+      color: var(--cream); line-height: 1.05;
+      margin-bottom: 0.4rem;
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero-sub { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 2rem; }
+    .hero-divider { width: 60px; height: 1px; background: linear-gradient(to right, var(--gold), transparent); margin-bottom: 1.8rem; }
+    .hero-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px; font-style: italic; font-weight: 300;
+      color: rgba(253,246,240,0.55); max-width: 420px; line-height: 1.8; margin-bottom: 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      padding: 0.9rem 2.5rem; background: var(--gold); color: var(--wine-deep);
+      text-decoration: none; font-weight: 600; transition: background 0.3s;
+    }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-ghost {
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: rgba(253,246,240,0.5); text-decoration: none;
+      border-bottom: 1px solid rgba(201,168,76,0.3); padding-bottom: 2px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+
+    .hero-right { height: 100vh; position: relative; overflow: hidden; }
+    .hero-right img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-right-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--wine-deep) 0%, rgba(61,15,30,0.15) 40%, transparent 100%);
+    }
+    .hero-badge {
+      position: absolute; bottom: 3rem; right: 3rem;
+      background: rgba(61,15,30,0.88); border: 1px solid rgba(201,168,76,0.4);
+      padding: 1.2rem 1.5rem; text-align: center; backdrop-filter: blur(8px);
+    }
+    .badge-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; color: var(--gold); line-height: 1; }
+    .badge-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(253,246,240,0.5); }
+
+    /* ── MARQUEE STRIP ── */
+    .strip {
+      background: var(--wine);
+      padding: 0.9rem 4rem;
+      display: flex; align-items: center; justify-content: center; gap: 2.5rem; flex-wrap: wrap;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .strip-item { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: rgba(253,246,240,0.45); }
+    .strip-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--gold); opacity: 0.5; flex-shrink: 0; }
+
+    /* ── SHARED SECTION ── */
+    .sec { padding: 6rem 5rem; }
+    .sec-tag { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.8rem; }
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 4vw, 56px); font-weight: 300;
+      line-height: 1.1; color: var(--wine); margin-bottom: 1rem;
+    }
+    .sec-divider { width: 48px; height: 1px; background: var(--gold); margin-bottom: 1.8rem; }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--cream2); }
+    .gallery-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-style: italic; color: var(--muted);
+      max-width: 520px; line-height: 1.8; margin-bottom: 3rem;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .gallery-card { position: relative; overflow: hidden; background: var(--wine-pale); }
+    .gallery-card:first-child { grid-column: 1 / 3; }
+    .gallery-card img { width: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+    .gallery-card:first-child img { height: 420px; }
+    .gallery-card:not(:first-child) img { height: 260px; }
+    .gallery-card:hover img { transform: scale(1.04); }
+    .gallery-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.4rem 1.2rem 1rem;
+      background: linear-gradient(to top, rgba(61,15,30,0.82) 0%, transparent 100%);
+      display: flex; align-items: flex-end; justify-content: space-between;
+    }
+    .gl-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: #fff; }
+    .gl-origin { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); background: rgba(61,15,30,0.5); padding: 3px 8px; }
+
+    /* ── MENU ── */
+    #menu { background: var(--wine-deep); }
+    #menu .sec-title { color: var(--gold); }
+    #menu .sec-tag { color: rgba(201,168,76,0.6); }
+    .menu-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-style: italic;
+      color: rgba(253,246,240,0.4); max-width: 520px; line-height: 1.8; margin-bottom: 3rem;
+    }
+    .menu-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .menu-course-label {
+      font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(201,168,76,0.2); margin-bottom: 0; margin-top: 2.5rem;
+    }
+    .menu-course-label:first-child { margin-top: 0; }
+    .menu-row {
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 1rem; align-items: start;
+      padding: 1.1rem 0; border-bottom: 1px solid rgba(253,246,240,0.06);
+    }
+    .menu-row:last-child { border-bottom: none; }
+    .mr-name { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--cream); margin-bottom: 2px; }
+    .mr-country { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .mr-desc { font-size: 11px; color: rgba(253,246,240,0.38); line-height: 1.6; }
+    .mr-price { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--gold); white-space: nowrap; }
+
+    /* ── SIGNATURE DISHES ── */
+    #dishes { background: var(--cream); }
+    .dishes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 3rem; }
+    .dish-card { background: var(--white); overflow: hidden; border: 1px solid var(--border); transition: border-color 0.3s, box-shadow 0.3s; }
+    .dish-card:hover { border-color: rgba(201,168,76,0.5); box-shadow: 0 6px 30px rgba(92,26,46,0.1); }
+    .dish-card img { width: 100%; height: 200px; object-fit: cover; display: block; transition: transform 0.5s; }
+    .dish-card:hover img { transform: scale(1.05); }
+    .dish-body { padding: 1.2rem 1rem; }
+    .dish-flag { font-size: 18px; margin-bottom: 6px; }
+    .dish-name { font-family: 'Cormorant Garamond', serif; font-size: 17px; margin-bottom: 3px; color: var(--wine); }
+    .dish-country { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 6px; }
+    .dish-desc { font-size: 11px; color: var(--muted); line-height: 1.6; }
+
+    /* ── TEAM ── */
+    #team { background: var(--wine-deep); }
+    #team .sec-title { color: var(--gold); }
+    #team .sec-tag { color: rgba(201,168,76,0.6); }
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .team-card {
+      background: rgba(92,26,46,0.45); border: 1px solid rgba(201,168,76,0.15);
+      padding: 1.8rem 1.2rem; text-align: center;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .team-card:hover { border-color: rgba(201,168,76,0.5); background: rgba(92,26,46,0.7); }
+    .team-avatar {
+      width: 54px; height: 54px; border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.35); background: rgba(201,168,76,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--gold);
+      margin: 0 auto 1rem;
+    }
+    .team-name { font-family: 'Cormorant Garamond', serif; font-size: 17px; margin-bottom: 3px; color: var(--cream); }
+    .team-role { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.7rem; }
+    .team-bio { font-size: 11px; color: rgba(253,246,240,0.45); line-height: 1.6; }
+
+    /* ── RESERVATIONS ── */
+    #reservations { background: var(--cream2); text-align: center; }
+    .res-desc {
+      font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic;
+      color: var(--muted); max-width: 520px; margin: 0 auto 3.5rem; line-height: 1.8;
+    }
+    .res-info { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 640px; margin: 0 auto 3rem; gap: 2rem; }
+    .ri-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 6px; }
+    .ri-val { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--wine); line-height: 1.5; }
+    .res-rule { width: 120px; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 0 auto 2.5rem; }
+    .res-contact { margin-bottom: 2.5rem; }
+    .res-contact p { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .res-contact a { color: var(--wine-mid); text-decoration: none; font-weight: 500; }
+    .res-contact a:hover { color: var(--wine); text-decoration: underline; }
+    .res-btn {
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      padding: 1rem 3rem; background: var(--wine); color: var(--gold-light);
+      text-decoration: none; display: inline-block; transition: background 0.3s;
+    }
+    .res-btn:hover { background: var(--wine-mid); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--wine-deep); padding: 2.5rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 17px; letter-spacing: 4px; color: var(--gold); }
+    .footer-copy { font-size: 10px; color: rgba(253,246,240,0.2); letter-spacing: 1px; }
+    .footer-stars { font-size: 12px; letter-spacing: 6px; color: rgba(201,168,76,0.4); }
+
+    /* ── ANIMATIONS ── */
+    .fade-in { opacity: 0; transform: translateY(22px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .dishes-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 800px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .sec { padding: 4rem 1.5rem; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 7rem 1.5rem 3rem; }
+      .hero-right { height: 55vw; min-height: 260px; }
+      .hero-right-overlay { background: linear-gradient(to bottom, var(--wine-deep) 0%, transparent 40%); }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-card:first-child { grid-column: 1; }
+      .menu-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .res-info { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+    @media (max-width: 560px) {
+      .dishes-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">SAVEUR MONDE</a>
+  <ul class="nav-links">
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#dishes">Signature Dishes</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#reservations">Reservations</a></li>
+  </ul>
+  <a href="#reservations" class="nav-reserve">Reserve a Table</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left fade-in">
+    <div class="hero-stars">★ ★ ★ ★ ★</div>
+    <h1>SAVEUR<br><em>MONDE</em></h1>
+    <div class="hero-sub">A Voyage Through World Cuisine</div>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">An intimate fine-dining experience spanning six continents — where every plate tells a story of culture, tradition, and mastery.</p>
+    <div class="hero-btns">
+      <a href="#gallery" class="btn-primary">Explore the Menu</a>
+      <a href="#reservations" class="btn-ghost">Reserve Tonight</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80&auto=format&fit=crop" alt="Fine dining"/>
+    <div class="hero-right-overlay"></div>
+    <div class="hero-badge">
+      <div class="badge-num">6</div>
+      <div class="badge-label">World Cuisines</div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <span class="strip-item">French</span><span class="strip-dot"></span>
+  <span class="strip-item">Japanese</span><span class="strip-dot"></span>
+  <span class="strip-item">Moroccan</span><span class="strip-dot"></span>
+  <span class="strip-item">Peruvian</span><span class="strip-dot"></span>
+  <span class="strip-item">Indian</span><span class="strip-dot"></span>
+  <span class="strip-item">Italian</span><span class="strip-dot"></span>
+  <span class="strip-item">Open Tue–Sun · 7:00 PM</span><span class="strip-dot"></span>
+  <span class="strip-item">28 Covers · Paris 75001</span>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery" class="sec">
+  <div class="fade-in">
+    <p class="sec-tag">Our World</p>
+    <h2 class="sec-title">Six Traditions,<br>One Table</h2>
+    <div class="sec-divider"></div>
+    <p class="gallery-intro">We celebrate six world cuisine traditions, each led by a specialist chef — united by a reverence for the finest seasonal ingredients.</p>
+  </div>
+  <div class="gallery-grid fade-in">
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80&auto=format&fit=crop" alt="Fine dining spread" loading="lazy"/>
+      <div class="gallery-label"><span class="gl-name">The Art of the Table</span><span class="gl-origin">Saveur Monde</span></div>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=800&q=80&auto=format&fit=crop" alt="Japanese sushi" loading="lazy"/>
+      <div class="gallery-label"><span class="gl-name">Omakase</span><span class="gl-origin">Japan</span></div>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=800&q=80&auto=format&fit=crop" alt="French cuisine" loading="lazy"/>
+      <div class="gallery-label"><span class="gl-name">Duck à l'Orange</span><span class="gl-origin">France</span></div>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=800&q=80&auto=format&fit=crop" alt="Moroccan tagine" loading="lazy"/>
+      <div class="gallery-label"><span class="gl-name">Lamb Tagine</span><span class="gl-origin">Morocco</span></div>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=800&q=80&auto=format&fit=crop" alt="Italian risotto" loading="lazy"/>
+      <div class="gallery-label"><span class="gl-name">Truffle Risotto</span><span class="gl-origin">Italy</span></div>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80&auto=format&fit=crop" alt="Peruvian ceviche" loading="lazy"/>
+      <div class="gallery-label"><span class="gl-name">Ceviche Clásico</span><span class="gl-origin">Peru</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="sec">
+  <div class="fade-in">
+    <p class="sec-tag">Tasting Menu</p>
+    <h2 class="sec-title">Tonight's Journey</h2>
+    <div class="sec-divider"></div>
+    <p class="menu-intro">Our tasting menu changes monthly. Each course is paired with a recommended wine or non-alcoholic alternative by our sommelier.</p>
+  </div>
+  <div class="menu-layout fade-in">
+    <div>
+      <div class="menu-course-label">Amuse-Bouche</div>
+      <div class="menu-row"><div><div class="mr-name">Dashi Espuma &amp; Yuzu Pearls</div><div class="mr-country">Japan</div><div class="mr-desc">Bonito broth foam, pickled ginger, yuzu caviar</div></div><div class="mr-price">—</div></div>
+      <div class="menu-course-label">First Course</div>
+      <div class="menu-row"><div><div class="mr-name">Tigre de Leche Ceviche</div><div class="mr-country">Peru</div><div class="mr-desc">Wild sea bass, aji amarillo, cancha corn, sweet potato</div></div><div class="mr-price">€28</div></div>
+      <div class="menu-row"><div><div class="mr-name">Bastilla au Pigeon</div><div class="mr-country">Morocco</div><div class="mr-desc">Crisp warqa pastry, squab, cinnamon-almond, saffron</div></div><div class="mr-price">€32</div></div>
+      <div class="menu-row"><div><div class="mr-name">Burrata al Tartufo</div><div class="mr-country">Italy</div><div class="mr-desc">Fresh burrata, black truffle shavings, aged balsamic</div></div><div class="mr-price">€34</div></div>
+      <div class="menu-course-label">Second Course</div>
+      <div class="menu-row"><div><div class="mr-name">Black Truffle Risotto Milanese</div><div class="mr-country">Italy</div><div class="mr-desc">Carnaroli rice, Périgord truffle, 36-month Parmigiano</div></div><div class="mr-price">€45</div></div>
+      <div class="menu-row"><div><div class="mr-name">Rogan Josh Navarin</div><div class="mr-country">India</div><div class="mr-desc">Kashmiri lamb shank, whole spice braise, saffron rice</div></div><div class="mr-price">€48</div></div>
+    </div>
+    <div>
+      <div class="menu-course-label">Main Course</div>
+      <div class="menu-row"><div><div class="mr-name">Canard à la Presse</div><div class="mr-country">France</div><div class="mr-desc">Rohan duck, pressed carcass sauce, turnip gratin, pommes soufflées</div></div><div class="mr-price">€68</div></div>
+      <div class="menu-row"><div><div class="mr-name">A5 Wagyu Sirloin Teppanyaki</div><div class="mr-country">Japan</div><div class="mr-desc">Kagoshima A5 wagyu, dashi butter, wasabi, charred leek</div></div><div class="mr-price">€120</div></div>
+      <div class="menu-row"><div><div class="mr-name">Branzino al Sale</div><div class="mr-country">Italy</div><div class="mr-desc">Salt-crusted sea bass, capers, lemon, fennel frond salsa</div></div><div class="mr-price">€72</div></div>
+      <div class="menu-course-label">Dessert</div>
+      <div class="menu-row"><div><div class="mr-name">Tiramisu Deconstruit</div><div class="mr-country">Italy</div><div class="mr-desc">Mascarpone cremeux, espresso gel, savoiardi crumble, cocoa snow</div></div><div class="mr-price">€22</div></div>
+      <div class="menu-row"><div><div class="mr-name">Rose Water &amp; Pistachio Halva</div><div class="mr-country">Morocco</div><div class="mr-desc">Tahini mousse, pistachio praline, orange blossom ice cream</div></div><div class="mr-price">€20</div></div>
+      <div class="menu-row"><div><div class="mr-name">Mango Srikhand Tart</div><div class="mr-country">India</div><div class="mr-desc">Hung curd, cardamom, saffron mango gel, pistachio brittle</div></div><div class="mr-price">€18</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE DISHES -->
+<section id="dishes" class="sec">
+  <div class="fade-in">
+    <p class="sec-tag">Signature Dishes</p>
+    <h2 class="sec-title">Crafted with Passion</h2>
+    <div class="sec-divider"></div>
+  </div>
+  <div class="dishes-grid fade-in">
+    <div class="dish-card">
+      <img src="https://images.unsplash.com/photo-1560717845-968823efbee1?w=600&q=80&auto=format&fit=crop" alt="Wagyu beef" loading="lazy"/>
+      <div class="dish-body"><div class="dish-flag">🇯🇵</div><div class="dish-name">A5 Wagyu Teppanyaki</div><div class="dish-country">Japan</div><div class="dish-desc">Kagoshima A5 sirloin, dashi butter, wasabi, charred leek. The pinnacle of Japanese beef craft.</div></div>
+    </div>
+    <div class="dish-card">
+      <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=600&q=80&auto=format&fit=crop" alt="Ceviche Peru" loading="lazy"/>
+      <div class="dish-body"><div class="dish-flag">🇵🇪</div><div class="dish-name">Tigre de Leche Ceviche</div><div class="dish-country">Peru</div><div class="dish-desc">Wild sea bass, tiger milk, aji amarillo heat, sweet potato, cancha corn crunch.</div></div>
+    </div>
+    <div class="dish-card">
+      <img src="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=600&q=80&auto=format&fit=crop" alt="Moroccan tagine" loading="lazy"/>
+      <div class="dish-body"><div class="dish-flag">🇲🇦</div><div class="dish-name">Lamb Tagine Royale</div><div class="dish-country">Morocco</div><div class="dish-desc">Slow-braised lamb shoulder, preserved lemon, olives, ras el hanout, hand-rolled couscous.</div></div>
+    </div>
+    <div class="dish-card">
+      <img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=600&q=80&auto=format&fit=crop" alt="French duck" loading="lazy"/>
+      <div class="dish-body"><div class="dish-flag">🇫🇷</div><div class="dish-name">Canard à la Presse</div><div class="dish-country">France</div><div class="dish-desc">Rohan duck carved tableside, pressed carcass sauce, turnip gratin, pommes soufflées.</div></div>
+    </div>
+    <div class="dish-card">
+      <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80&auto=format&fit=crop" alt="Italian pizza pasta" loading="lazy"/>
+      <div class="dish-body"><div class="dish-flag">🇮🇹</div><div class="dish-name">Truffle Risotto Milanese</div><div class="dish-country">Italy</div><div class="dish-desc">Carnaroli rice, saffron, Périgord black truffle, 36-month Parmigiano, Ligurian olive oil.</div></div>
+    </div>
+    <div class="dish-card">
+      <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80&auto=format&fit=crop" alt="Indian biryani" loading="lazy"/>
+      <div class="dish-body"><div class="dish-flag">🇮🇳</div><div class="dish-name">Raan Dum Biryani</div><div class="dish-country">India</div><div class="dish-desc">Whole leg of lamb, aged basmati, saffron milk, rose water, caramelised onions.</div></div>
+    </div>
+    <div class="dish-card">
+      <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80&auto=format&fit=crop" alt="Tiramisu dessert" loading="lazy"/>
+      <div class="dish-body"><div class="dish-flag">🇮🇹</div><div class="dish-name">Tiramisu Deconstruit</div><div class="dish-country">Italy</div><div class="dish-desc">Mascarpone cremeux, espresso gel, savoiardi crumble, cocoa snow, edible gold leaf.</div></div>
+    </div>
+    <div class="dish-card">
+      <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80&auto=format&fit=crop" alt="Rose dessert" loading="lazy"/>
+      <div class="dish-body"><div class="dish-flag">🇲🇦</div><div class="dish-name">Rose &amp; Pistachio Halva</div><div class="dish-country">Morocco</div><div class="dish-desc">Tahini mousse, pistachio praline, dried rose petals, orange blossom ice cream.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="sec">
+  <div class="fade-in">
+    <p class="sec-tag">The Kitchen</p>
+    <h2 class="sec-title">Masters of Their Craft</h2>
+    <div class="sec-divider"></div>
+  </div>
+  <div class="team-grid fade-in">
+    <div class="team-card"><div class="team-avatar">JM</div><div class="team-name">Jean-Marc Leroy</div><div class="team-role">Executive Chef</div><div class="team-bio">Lyon-born. Trained under Bocuse. Holds 3 Michelin stars across a 25-year career.</div></div>
+    <div class="team-card"><div class="team-avatar">AT</div><div class="team-name">Akiko Tanaka</div><div class="team-role">Chef · Japan</div><div class="team-bio">Osaka-born. Specialized in kaiseki and modern Japanese technique.</div></div>
+    <div class="team-card"><div class="team-avatar">FM</div><div class="team-name">Fatima Moussaoui</div><div class="team-role">Chef · Morocco</div><div class="team-bio">Marrakech native. Expert in spice blending and slow-cooked traditions.</div></div>
+    <div class="team-card"><div class="team-avatar">RC</div><div class="team-name">Rodrigo Castillo</div><div class="team-role">Chef · Peru</div><div class="team-bio">Lima-trained. Pioneer of Nikkei cuisine and Andean ingredient champion.</div></div>
+    <div class="team-card"><div class="team-avatar">PS</div><div class="team-name">Priya Sharma</div><div class="team-role">Chef · India</div><div class="team-bio">New Delhi. Expert in Mughal court cuisine and coastal Kerala flavors.</div></div>
+    <div class="team-card"><div class="team-avatar">LB</div><div class="team-name">Luca Bianchi</div><div class="team-role">Chef · Italy</div><div class="team-bio">Piedmont. Truffle forager, handmade pasta artisan, natural wine devotee.</div></div>
+    <div class="team-card"><div class="team-avatar">CV</div><div class="team-name">Céline Vidal</div><div class="team-role">Head Sommelier</div><div class="team-bio">Bordeaux. Curates a 400-label cellar spanning Old and New World regions.</div></div>
+    <div class="team-card"><div class="team-avatar">NO</div><div class="team-name">Nadia Okonkwo</div><div class="team-role">Pastry Chef</div><div class="team-bio">Lagos & Paris-trained. Bridges West African ingredients with French patisserie.</div></div>
+  </div>
+</section>
+
+<!-- RESERVATIONS -->
+<section id="reservations" class="sec">
+  <div class="fade-in">
+    <p class="sec-tag">Reserve</p>
+    <h2 class="sec-title">Join Us at the Table</h2>
+    <div class="sec-divider"></div>
+    <p class="res-desc">We seat 28 guests per evening across 9 tables. Reservations are strongly recommended. Smart elegant dress required.</p>
+  </div>
+  <div class="res-info fade-in">
+    <div><div class="ri-label">Hours</div><div class="ri-val">7:00 PM – 11:00 PM<br>Tuesday – Sunday</div></div>
+    <div><div class="ri-label">Location</div><div class="ri-val">12 Rue du Monde<br>Paris, 75001</div></div>
+    <div><div class="ri-label">Dress Code</div><div class="ri-val">Smart Elegant<br>Required</div></div>
+  </div>
+  <div class="res-rule"></div>
+  <div class="res-contact fade-in">
+    <p>Telephone: <a href="tel:+12125550190">+1 (212) 555-0190</a></p>
+    <p>Email: <a href="mailto:reserve@saveurmonde.com">reserve@saveurmonde.com</a></p>
+  </div>
+  <a href="mailto:reserve@saveurmonde.com" class="res-btn fade-in">Make a Reservation</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SAVEUR MONDE</div>
+  <div class="footer-stars">★ ★ ★ ★ ★</div>
+  <div class="footer-copy">© 2026 Saveur Monde. All rights reserved.</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
